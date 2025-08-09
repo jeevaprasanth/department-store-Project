@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaze Department Store</title>
+    <link rel="stylesheet" href="add.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-fire"></i>
+                    <h1>Blaze Department Store</h1>
+                </div>
+                
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="products">Products</button>
+                    <button class="nav-btn" data-view="orders" id="orders-nav" style="display: none;">My Orders</button>
+                    <button class="nav-btn" data-view="admin" id="admin-nav" style="display: none;">Dashboard</button>
+                    <button class="nav-btn" data-view="support">Support</button>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search products..." id="search-input">
+                    </div>
+                    
+                    <button class="cart-btn" data-view="cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                    
+                    <button class="profile-btn" data-view="profile" id="profile-btn">
+                        <i class="fas fa-user"></i>
+                        <span id="profile-text">Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Products View -->
+        <div id="products-view" class="view active">
+            <div class="container">
+                <div class="hero-section">
+                    <h2>Our Products</h2>
+                    <p>Discover our carefully curated collection of premium products</p>
+                </div>
+                
+                <div class="category-filter" id="category-filter">
+                    <button class="filter-btn active" data-category="All">All</button>
+                    <button class="filter-btn" data-category="Electronics">Electronics</button>
+                    <button class="filter-btn" data-category="Fashion">Fashion</button>
+                    <button class="filter-btn" data-category="Sports">Sports</button>
+                    <button class="filter-btn" data-category="Home & Kitchen">Home & Kitchen</button>
+                </div>
+                
+                <div class="products-grid" id="products-grid"></div>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile-view" class="view">
+            <div class="profile-container">
+                <div class="profile-card" id="login-card">
+                    <div class="profile-header">
+                        <i class="fas fa-user"></i>
+                        <h2 id="auth-title">Welcome Back!</h2>
+                        <p id="auth-subtitle">Sign in to your account</p>
+                    </div>
+                    
+                    <form id="auth-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <div class="form-group" id="register-fields" style="display: none;">
+                            <label>Full Name</label>
+                            <input type="text" id="fullname">
+                            <label>Phone</label>
+                            <input type="tel" id="phone">
+                            <label>Address</label>
+                            <textarea id="address" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" id="auth-submit">Sign In</button>
+                    </form>
+                    
+                    <div class="auth-switch">
+                        <button id="auth-toggle">Don't have an account? Sign up</button>
+                    </div>
+                </div>
+
+                <div class="profile-details" id="profile-details" style="display: none;">
+                    <div class="profile-banner">
+                        <div class="profile-info">
+                            <i class="fas fa-user"></i>
+                            <div>
+                                <h1>My Profile</h1>
+                                <p>Manage your account information</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="logout-btn">Logout</button>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="profile-section">
+                            <div class="section-header">
+                                <h2>Account Details</h2>
+                                <button class="btn-primary" id="edit-profile-btn">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                            </div>
+                            
+                            <div class="profile-fields" id="profile-fields">
+                                <div class="field-group">
+                                    <i class="fas fa-user"></i>
+                                    <div>
+                                        <label>Full Name</label>
+                                        <span id="display-name"></span>
+                                        <input type="text" id="edit-name" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <label>Email</label>
+                                        <span id="display-email"></span>
+                                        <input type="email" id="edit-email" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <label>Phone</label>
+                                        <span id="display-phone"></span>
+                                        <input type="tel" id="edit-phone" style="display: none;">
+                                    </div>
+                                </div>
+                                <div class="field-group">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <label>Address</label>
+                                        <span id="display-address"></span>
+                                        <textarea id="edit-address" style="display: none;" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="edit-actions" id="edit-actions" style="display: none;">
+                                <button class="btn-secondary" id="cancel-edit">Cancel</button>
+                                <button class="btn-primary" id="save-profile">Save Changes</button>
+                            </div>
+                        </div>
+                        
+                        <div class="account-summary">
+                            <h3>Account Summary</h3>
+                            <div class="summary-item">
+                                <span>Member Since</span>
+                                <span>January 2024</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Total Orders</span>
+                                <span>0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Loyalty Points</span>
+                                <span class="highlight">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Account Status</span>
+                                <span class="status-active">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart View -->
+        <div id="cart-view" class="view">
+            <div class="container">
+                <div class="cart-container">
+                    <div id="empty-cart" class="empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h2>Your Cart is Empty</h2>
+                        <p>Add some products to get started!</p>
+                        <button class="btn-primary" data-view="products">Continue Shopping</button>
+                    </div>
+                    
+                    <div id="cart-content" style="display: none;">
+                        <h1>Shopping Cart</h1>
+                        <div id="cart-items"></div>
+                        
+                        <div class="cart-summary">
+                            <div class="summary-details">
+                                <div class="summary-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">₹0.00</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Tax (8%):</span>
+                                    <span id="tax">₹0.00</span>
+                                </div>
+                                <div class="summary-row total">
+                                    <span>Total:</span>
+                                    <span id="total">₹0.00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="cart-actions">
+                                <button class="btn-secondary" data-view="products">Continue Shopping</button>
+                                <button class="btn-primary" id="checkout-btn">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders View -->
+        <div id="orders-view" class="view">
+            <div class="container">
+                <div class="page-header">
+                    <h1>My Orders</h1>
+                    <p>Track and manage your orders</p>
+                </div>
+                
+                <div id="orders-list"></div>
+                
+                <div id="no-orders" class="empty-state">
+                    <i class="fas fa-box"></i>
+                    <h2>No Orders Yet</h2>
+                    <p>Start shopping to see your orders here!</p>
+                    <button class="btn-primary" data-view="products">Start Shopping</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support View -->
+        <div id="support-view" class="view">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Customer Support</h1>
+                    <p>We're here to help you with any questions or concerns</p>
+                </div>
+                
+                <div class="support-tabs">
+                    <button class="tab-btn active" data-tab="contact">Contact Us</button>
+                    <button class="tab-btn" data-tab="tickets">My Tickets</button>
+                </div>
+                
+                <div class="support-content">
+                    <div id="contact-tab" class="tab-content active">
+                        <div class="support-grid">
+                            <div class="contact-info">
+                                <h2>Get in Touch</h2>
+                                <div class="contact-methods">
+                                    <div class="contact-method">
+                                        <i class="fas fa-phone"></i>
+                                        <div>
+                                            <h3>Phone Support</h3>
+                                            <p>91+9857887350</p>
+                                            <small>Monday - Friday: 9:00 AM - 8:00 PM</small>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <i class="fas fa-envelope"></i>
+                                        <div>
+                                            <h3>Email Support</h3>
+                                            <p>department@blazestore.com</p>
+                                            <small>Response within 24 hours</small>
+                                        </div>
+                                    </div>
+                                    <div class="contact-method">
+                                        <i class="fas fa-comments"></i>
+                                        <div>
+                                            <h3>Live Chat</h3>
+                                            <p>Available on our website</p>
+                                            <small>Average response time: 2 minutes</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-form">
+                                <h2>Support Ticket</h2>
+                                <form id="support-form">
+                                    <div class="form-group">
+                                        <label>Subject</label>
+                                        <input type="text" id="ticket-subject" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Priority</label>
+                                        <select id="ticket-priority">
+                                            <option value="low">Low</option>
+                                            <option value="medium" selected>Medium</option>
+                                            <option value="high">High</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Message</label>
+                                        <textarea id="ticket-message" rows="6" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-paper-plane"></i> Submit Ticket
+                                    </button>
+                                </form>
+                                
+                                <div id="ticket-success" class="success-message" style="display: none;">
+                                    <i class="fas fa-check-circle"></i>
+                                    <h3>Ticket Submitted!</h3>
+                                    <p>We've received your support request and will respond within 24 hours.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="tickets-tab" class="tab-content">
+                        <div id="tickets-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard View -->
+        <div id="admin-view" class="view">
+            <div class="container">
+                <div class="page-header">
+                    <h1>Admin Dashboard</h1>
+                    <p>Blaze Department Store Analytics & Reports</p>
+                </div>
+                
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="overview">Overview</button>
+                    <button class="tab-btn" data-tab="profit">Profit & Loss</button>
+                    <button class="tab-btn" data-tab="analytics">Analytics</button>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div id="overview-tab" class="tab-content active">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Total Revenue</h3>
+                                    <p class="stat-value">₹328,000</p>
+                                </div>
+                                <div class="stat-icon revenue">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12.5% from last month
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Total Profit</h3>
+                                    <p class="stat-value">₹147,000</p>
+                                </div>
+                                <div class="stat-icon profit">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +8.3% from last month
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Active Customers</h3>
+                                    <p class="stat-value">1,245</p>
+                                </div>
+                                <div class="stat-icon customers">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +8.2% from last month
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-info">
+                                    <h3>Total Orders</h3>
+                                    <p class="stat-value">3,456</p>
+                                </div>
+                                <div class="stat-icon orders">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +15.3% from last month
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-grid">
+                            <div class="dashboard-card">
+                                <h3>Monthly Sales Trend</h3>
+                                <div class="sales-chart">
+                                    <div class="chart-item">
+                                        <span>Jan</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span>₹45k</span>
+                                    </div>
+                                    <div class="chart-item">
+                                        <span>Feb</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span>₹52k</span>
+                                    </div>
+                                    <div class="chart-item">
+                                        <span>Mar</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 80%"></div>
+                                        </div>
+                                        <span>₹48k</span>
+                                    </div>
+                                    <div class="chart-item">
+                                        <span>Apr</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 100%"></div>
+                                        </div>
+                                        <span>₹61k</span>
+                                    </div>
+                                    <div class="chart-item">
+                                        <span>May</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 90%"></div>
+                                        </div>
+                                        <span>₹55k</span>
+                                    </div>
+                                    <div class="chart-item">
+                                        <span>Jun</span>
+                                        <div class="chart-bar">
+                                            <div class="bar-fill" style="width: 95%"></div>
+                                        </div>
+                                        <span>₹67k</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-card">
+                                <h3>Top Products</h3>
+                                <div class="top-products">
+                                    <div class="product-item">
+                                        <div>
+                                            <p class="product-name">Premium Headphones</p>
+                                            <p class="product-sales">245 units sold</p>
+                                        </div>
+                                        <span class="product-revenue">₹7,255</span>
+                                    </div>
+                                    <div class="product-item">
+                                        <div>
+                                            <p class="product-name">Smart Fitness Watch</p>
+                                            <p class="product-sales">189 units sold</p>
+                                        </div>
+                                        <span class="product-revenue">₹3,781</span>
+                                    </div>
+                                    <div class="product-item">
+                                        <div>
+                                            <p class="product-name">Designer Leather Jacket</p>
+                                            <p class="product-sales">156 units sold</p>
+                                        </div>
+                                        <span class="product-revenue">₹2,099</span>
+                                    </div>
+                                    <div class="product-item">
+                                        <div>
+                                            <p class="product-name">Professional Camera</p>
+                                            <p class="product-sales">98 units sold</p>
+                                        </div>
+                                        <span class="product-revenue">₹88,199</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="profit-tab" class="tab-content">
+                        <div class="profit-summary">
+                            <div class="profit-card">
+                                <div class="profit-header">
+                                    <i class="fas fa-chart-line"></i>
+                                    <div>
+                                        <h3>Total Profit</h3>
+                                        <p>Last 6 months</p>
+                                    </div>
+                                </div>
+                                <p class="profit-value positive">₹147,000</p>
+                                <p class="profit-margin">Profit margin: 44.8%</p>
+                            </div>
+                            
+                            <div class="profit-card">
+                                <div class="profit-header">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <div>
+                                        <h3>Total Revenue</h3>
+                                        <p>Last 6 months</p>
+                                    </div>
+                                </div>
+                                <p class="profit-value">₹328,000</p>
+                                <p class="profit-margin">Average: ₹54,667/month</p>
+                            </div>
+                            
+                            <div class="profit-card">
+                                <div class="profit-header">
+                                    <i class="fas fa-chart-line-down"></i>
+                                    <div>
+                                        <h3>Total Expenses</h3>
+                                        <p>Last 6 months</p>
+                                    </div>
+                                </div>
+                                <p class="profit-value negative">₹181,000</p>
+                                <p class="profit-margin">Average: ₹30,167/month</p>
+                            </div>
+                        </div>
+                        
+                        <div class="profit-table-container">
+                            <h3>Monthly Profit & Loss Statement</h3>
+                            <table class="profit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Revenue</th>
+                                        <th>Expenses</th>
+                                        <th>Profit</th>
+                                        <th>Margin %</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jan 2024</td>
+                                        <td class="revenue">₹45,000</td>
+                                        <td class="expense">₹25,000</td>
+                                        <td class="profit positive">₹20,000</td>
+                                        <td><span class="margin good">44.4%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Feb 2024</td>
+                                        <td class="revenue">₹52,000</td>
+                                        <td class="expense">₹28,000</td>
+                                        <td class="profit positive">₹24,000</td>
+                                        <td><span class="margin good">46.2%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mar 2024</td>
+                                        <td class="revenue">₹48,000</td>
+                                        <td class="expense">₹26,000</td>
+                                        <td class="profit positive">₹22,000</td>
+                                        <td><span class="margin good">45.8%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Apr 2024</td>
+                                        <td class="revenue">₹61,000</td>
+                                        <td class="expense">₹32,000</td>
+                                        <td class="profit positive">₹29,000</td>
+                                        <td><span class="margin excellent">47.5%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>May 2024</td>
+                                        <td class="revenue">₹55,000</td>
+                                        <td class="expense">₹30,000</td>
+                                        <td class="profit positive">₹25,000</td>
+                                        <td><span class="margin good">45.5%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Jun 2024</td>
+                                        <td class="revenue">₹67,000</td>
+                                        <td class="expense">₹35,000</td>
+                                        <td class="profit positive">₹32,000</td>
+                                        <td><span class="margin excellent">47.8%</span></td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="total-row">
+                                        <td><strong>Total</strong></td>
+                                        <td class="revenue"><strong>₹328,000</strong></td>
+                                        <td class="expense"><strong>₹176,000</strong></td>
+                                        <td class="profit positive"><strong>₹152,000</strong></td>
+                                        <td><strong>46.3%</strong></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="analytics-tab" class="tab-content">
+                        <div class="analytics-grid">
+                            <div class="analytics-card">
+                                <div class="card-header">
+                                    <h3>Sales by Category</h3>
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div class="category-breakdown">
+                                    <div class="category-item">
+                                        <div class="category-info">
+                                            <div class="category-color electronics"></div>
+                                            <span>Electronics</span>
+                                        </div>
+                                        <div class="category-stats">
+                                            <p class="category-amount">₹125,000</p>
+                                            <p class="category-percent">45%</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-item">
+                                        <div class="category-info">
+                                            <div class="category-color fashion"></div>
+                                            <span>Fashion</span>
+                                        </div>
+                                        <div class="category-stats">
+                                            <p class="category-amount">₹83,000</p>
+                                            <p class="category-percent">30%</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-item">
+                                        <div class="category-info">
+                                            <div class="category-color sports"></div>
+                                            <span>Sports</span>
+                                        </div>
+                                        <div class="category-stats">
+                                            <p class="category-amount">₹41,500</p>
+                                            <p class="category-percent">15%</p>
+                                        </div>
+                                    </div>
+                                    <div class="category-item">
+                                        <div class="category-info">
+                                            <div class="category-color home"></div>
+                                            <span>Home & Kitchen</span>
+                                        </div>
+                                        <div class="category-stats">
+                                            <p class="category-amount">₹27,500</p>
+                                            <p class="category-percent">10%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="analytics-card">
+                                <div class="card-header">
+                                    <h3>Customer Insights</h3>
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="insights-list">
+                                    <div class="insight-item">
+                                        <span>New Customers</span>
+                                        <span class="insight-value positive">+156 this month</span>
+                                    </div>
+                                    <div class="insight-item">
+                                        <span>Returning Customers</span>
+                                        <span class="insight-value">78% rate</span>
+                                    </div>
+                                    <div class="insight-item">
+                                        <span>Average Order Value</span>
+                                        <span class="insight-value highlight">₹187.50</span>
+                                    </div>
+                                    <div class="insight-item">
+                                        <span>Customer Satisfaction</span>
+                                        <span class="insight-value excellent">4.8/5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="performance-metrics">
+                            <h3>Performance Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <i class="fas fa-box"></i>
+                                    <h4>Inventory Turnover</h4>
+                                    <p class="metric-value">6.2x</p>
+                                    <p class="metric-label">Annual rate</p>
+                                </div>
+                                <div class="metric-card">
+                                    <i class="fas fa-chart-line"></i>
+                                    <h4>Growth Rate</h4>
+                                    <p class="metric-value positive">24.5%</p>
+                                    <p class="metric-label">Year over year</p>
+                                </div>
+                                <div class="metric-card">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <h4>Conversion Rate</h4>
+                                    <p class="metric-value">3.2%</p>
+                                    <p class="metric-label">Website visitors</p>
+                                </div>
+                                <div class="metric-card">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <h4>ROI</h4>
+                                    <p class="metric-value highlight">285%</p>
+                                    <p class="metric-label">Marketing spend</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modal-image" src="" alt="">
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-category"></p>
+                    <p id="modal-description"></p>
+                    <p id="modal-stock"></p>
+                    <div class="modal-footer">
+                        <span id="modal-price"></span>
+                        <button class="btn-primary" id="modal-add-to-cart">
+                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
